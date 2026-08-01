@@ -35,9 +35,9 @@ def main():
             if todos:
                 raw_number = input("Numero de la tarea a eliminar: ").strip()
                 if raw_number.isdigit() and 1 <= int(raw_number) <= len(todos):
-                #    removed = todos[int(raw_number) - 1]
-                #    delete_task(int(raw_number))
-                #    save_todos()
+                    removed = todos[int(raw_number) - 1]
+                    delete_task(int(raw_number))
+                    save_todos()
                     print(f'Tarea "{removed}" eliminada.')
                 else:
                     print("Numero invalido.")
@@ -53,6 +53,9 @@ def main():
 
 def add_one_task(title):
     todos.append(title)
+
+def delete_task(number):
+    todos.pop(number - 1)
 
 def print_list():
     if not todos:
@@ -74,9 +77,9 @@ def load_todos():
             for row in csv.reader(file):
                 if row:
                     todos.append(row[0])
+
     except FileNotFoundError:
         pass
-
 
 if __name__ == "__main__":
     main()
